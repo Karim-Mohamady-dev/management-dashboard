@@ -1,0 +1,31 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Manrope", system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+body { font-family: var(--font-sans); }
+h1, h2, h3, h4 { text-wrap: balance; }
+p, li, span, dd { text-wrap: pretty; }
+
+.ease-base { transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
+
+@keyframes fade-slide {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-slide { animation: fade-slide 0.35s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+@keyframes grow {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+
+.animate-grow { animation: grow 0.5s cubic-bezier(0.22, 1, 0.36, 1) both; transform-origin: bottom; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
